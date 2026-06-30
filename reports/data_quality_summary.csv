@@ -1,0 +1,8 @@
+dataset,rows,columns,duplicate_rows,total_missing_values
+orders_raw,25000,28,0,15749
+customers_raw,8000,20,0,0
+product_summary_raw,140,9,0,0
+monthly_revenue_raw,75,10,0,0
+fact_orders,25000,32,0,15749
+dim_customers,8000,16,0,0
+dim_products,140,8,0,0

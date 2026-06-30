@@ -1,0 +1,8 @@
+check_name,result,failed_rows
+orders.order_id_unique,True,0
+customers.customer_id_unique,True,0
+orders.subtotal_formula,True,0
+orders.total_amount_formula,True,0
+orders.customer_fk_in_customers,True,0
+orders.product_fk_in_products,True,0
+orders.rating_missing_is_expected,True,15749

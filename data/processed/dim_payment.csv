@@ -1,0 +1,8 @@
+payment_key,payment_method
+1,Bank Transfer
+2,Buy Now Pay Later
+3,Credit Card
+4,Cryptocurrency
+5,Debit Card
+6,PayPal
+7,UPI / Digital Wallet

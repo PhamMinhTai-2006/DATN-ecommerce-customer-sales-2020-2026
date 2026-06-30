@@ -1,0 +1,141 @@
+product_key,category,product_name,avg_price,avg_rating,return_rate,avg_discount_pct,avg_delivery_days
+1,Automotive,Air Freshener,73.61,3.95,7.0,4.54,4.66
+2,Automotive,Car Phone Mount,73.82,3.99,12.0,5.76,4.08
+3,Automotive,Car Vacuum Cleaner,71.15,4.11,7.0,7.53,4.38
+4,Automotive,Dashcam 4K,68.25,4.06,6.0,4.18,4.2
+5,Automotive,Jump Starter Pack,78.06,4.0,10.0,4.63,4.03
+6,Automotive,Seat Covers Universal,65.08,3.92,9.0,4.4,4.24
+7,Automotive,Steering Wheel Cover,64.02,3.97,11.0,7.47,4.11
+8,Automotive,Tire Inflator,66.38,4.11,8.0,5.55,4.16
+9,Automotive,USB Car Charger,70.09,4.02,7.0,5.36,4.29
+10,Automotive,Windshield Cleaner,71.74,3.99,9.0,4.07,3.94
+11,Beauty & Personal Care,Electric Toothbrush,32.39,4.02,11.0,5.27,4.17
+12,Beauty & Personal Care,Face Wash Gel,31.36,3.91,10.0,4.35,4.07
+13,Beauty & Personal Care,Hair Dryer Pro,33.95,4.02,7.0,4.74,4.62
+14,Beauty & Personal Care,Hyaluronic Acid Moisturizer,31.92,3.95,7.0,6.25,3.7
+15,Beauty & Personal Care,Lip Balm Set,30.45,4.08,9.0,5.7,4.0
+16,Beauty & Personal Care,Nail Kit,30.44,4.05,6.0,5.92,4.16
+17,Beauty & Personal Care,Perfume Floral,31.73,3.99,8.0,5.13,4.15
+18,Beauty & Personal Care,Shampoo Argan Oil,32.9,4.0,8.0,6.01,4.23
+19,Beauty & Personal Care,Sunscreen SPF50,29.83,3.98,6.0,4.68,3.88
+20,Beauty & Personal Care,Vitamin C Serum,32.26,3.96,9.0,5.9,3.86
+21,Books,Atomic Habits,25.25,3.95,9.0,6.48,4.06
+22,Books,Clean Code,26.19,3.94,6.0,6.32,4.15
+23,Books,Deep Work,26.02,3.97,6.0,5.69,4.2
+24,Books,Python Crash Course,25.1,4.07,10.0,5.31,4.04
+25,Books,System Design Interview,27.19,4.02,7.0,5.59,4.25
+26,Books,The Alchemist,25.58,4.0,6.0,5.19,3.99
+27,Books,The Lean Startup,26.26,4.09,10.0,6.32,4.86
+28,Books,The Pragmatic Programmer,25.02,4.02,6.0,5.25,3.69
+29,Books,Thinking Fast and Slow,27.19,4.01,10.0,5.25,4.49
+30,Books,Zero to One,24.92,3.98,15.0,5.83,4.17
+31,Clothing & Apparel,Casual Sneakers,62.08,3.9,8.0,6.18,4.12
+32,Clothing & Apparel,Classic White Tee,61.24,4.03,7.0,5.41,4.32
+33,Clothing & Apparel,Formal Dress Shirt,63.48,4.02,7.0,6.88,4.17
+34,Clothing & Apparel,Hoodie Pullover,58.39,4.04,10.0,6.65,4.3
+35,Clothing & Apparel,Leather Belt,62.23,4.06,7.0,5.54,4.26
+36,Clothing & Apparel,Running Shoes,59.41,4.02,8.0,5.49,4.2
+37,Clothing & Apparel,Slim Fit Jeans,60.28,3.98,9.0,5.69,4.07
+38,Clothing & Apparel,Sports Socks 6-Pack,60.77,4.06,7.0,5.44,4.22
+39,Clothing & Apparel,Winter Jacket,59.53,4.06,8.0,5.09,4.47
+40,Clothing & Apparel,Yoga Pants,59.74,4.04,6.0,5.83,3.98
+41,Electronics,Bluetooth Speaker,140.99,4.03,9.0,5.28,4.07
+42,Electronics,Gaming Mouse RGB,138.95,3.99,10.0,4.94,4.23
+43,Electronics,LED Desk Lamp,135.44,4.01,8.0,5.48,4.18
+44,Electronics,Mechanical Keyboard,134.71,3.93,8.0,5.44,4.26
+45,Electronics,Portable Charger 20000mAh,141.33,3.96,7.0,6.13,4.34
+46,Electronics,Smart Plug 4-Pack,135.76,3.93,9.0,5.92,4.12
+47,Electronics,Smart Watch Series 5,135.64,3.99,10.0,5.73,4.09
+48,Electronics,USB-C Hub,143.34,4.02,8.0,4.95,4.12
+49,Electronics,Webcam 4K,138.99,4.05,8.0,5.9,4.1
+50,Electronics,Wireless Earbuds Pro,139.27,3.94,8.0,5.34,4.19
+51,Food & Grocery,Coffee Beans 1kg,20.88,3.96,10.0,4.28,4.15
+52,Food & Grocery,Dark Chocolate 85%,20.34,4.03,13.0,6.17,4.16
+53,Food & Grocery,Energy Bars 12-Pack,20.25,3.94,7.0,5.48,4.5
+54,Food & Grocery,Honey Raw Organic,20.0,4.01,7.0,5.6,4.16
+55,Food & Grocery,Matcha Powder,22.11,3.95,9.0,5.45,4.14
+56,Food & Grocery,Mixed Nuts 500g,20.45,4.18,8.0,6.37,4.14
+57,Food & Grocery,Olive Oil Extra Virgin,20.69,3.98,12.0,6.11,4.28
+58,Food & Grocery,Organic Green Tea,20.96,4.06,11.0,5.66,3.97
+59,Food & Grocery,Protein Powder Vanilla,21.07,3.95,5.0,5.1,4.22
+60,Food & Grocery,Quinoa 2kg,21.1,4.11,8.0,5.26,4.05
+61,Health & Wellness,Ashwagandha Extract,25.04,4.05,12.0,5.57,4.21
+62,Health & Wellness,CBD Gummies,26.18,3.97,3.0,7.02,4.12
+63,Health & Wellness,Collagen Peptides,26.53,4.06,7.0,6.76,4.28
+64,Health & Wellness,Magnesium Glycinate,25.46,3.99,6.0,6.48,4.09
+65,Health & Wellness,Melatonin 5mg,25.61,4.1,7.0,6.21,3.92
+66,Health & Wellness,Multivitamin Daily,25.07,4.01,13.0,5.05,4.27
+67,Health & Wellness,Omega-3 Fish Oil,26.22,4.05,9.0,5.4,3.6
+68,Health & Wellness,Probiotics 50B,26.68,4.12,8.0,4.38,4.31
+69,Health & Wellness,Vitamin D3 5000IU,25.1,4.09,9.0,6.42,4.31
+70,Health & Wellness,Zinc Lozenges,25.02,3.81,12.0,5.23,4.47
+71,Home & Kitchen,Air Fryer 5L,78.09,3.97,7.0,5.31,4.27
+72,Home & Kitchen,Blender Pro,78.14,4.1,11.0,5.28,4.26
+73,Home & Kitchen,Coffee Maker Drip,81.1,4.07,10.0,5.44,4.08
+74,Home & Kitchen,Electric Kettle,78.13,4.09,9.0,5.79,4.38
+75,Home & Kitchen,Knife Set 8pc,80.13,4.04,10.0,5.27,3.85
+76,Home & Kitchen,Mattress Topper,77.12,3.93,7.0,6.63,4.02
+77,Home & Kitchen,Non-stick Pan,75.95,3.97,11.0,6.15,4.27
+78,Home & Kitchen,Shower Curtain,80.23,3.99,11.0,6.05,4.21
+79,Home & Kitchen,Storage Containers,78.38,3.99,9.0,5.4,4.11
+80,Home & Kitchen,Wall Clock Modern,77.29,4.04,9.0,6.58,4.27
+81,Jewelry & Accessories,Charm Bracelet,77.76,4.23,9.0,7.75,4.42
+82,Jewelry & Accessories,Leather Wallet,73.68,4.05,9.0,6.6,4.09
+83,Jewelry & Accessories,Minimalist Watch,79.04,4.03,7.0,5.8,4.16
+84,Jewelry & Accessories,Phone Case Designer,81.59,4.05,7.0,7.25,3.84
+85,Jewelry & Accessories,Ring Set 5pc,81.66,3.98,9.0,6.04,4.47
+86,Jewelry & Accessories,Silk Scarf,78.11,3.71,8.0,6.07,4.46
+87,Jewelry & Accessories,Sterling Silver Necklace,76.58,4.03,8.0,5.97,4.34
+88,Jewelry & Accessories,Stud Earrings Gold,83.46,3.88,11.0,5.0,4.44
+89,Jewelry & Accessories,Sunglasses UV400,78.81,3.93,5.0,7.47,4.62
+90,Jewelry & Accessories,Tote Bag Canvas,90.1,4.01,11.0,5.1,3.85
+91,Office Supplies,Desk Organizer,93.47,4.17,8.0,6.0,4.18
+92,Office Supplies,Ergonomic Chair,105.39,4.03,15.0,3.85,3.97
+93,Office Supplies,File Folders 50pk,97.49,3.72,7.0,6.57,3.84
+94,Office Supplies,Notebook A5,96.32,3.73,8.0,6.25,4.22
+95,Office Supplies,Pen Set Premium,83.01,4.05,3.0,5.53,3.67
+96,Office Supplies,Standing Desk Converter,110.32,3.99,6.0,5.35,4.11
+97,Office Supplies,Stapler Heavy Duty,92.04,3.8,4.0,6.39,4.13
+98,Office Supplies,Sticky Notes Bulk,84.7,4.06,15.0,5.33,4.45
+99,Office Supplies,Whiteboard Markers,98.84,4.03,9.0,5.22,4.12
+100,Office Supplies,Wireless Mouse,91.25,3.99,12.0,5.71,4.65
+101,Pet Supplies,Bird Cage Deluxe,33.47,3.95,11.0,5.3,4.27
+102,Pet Supplies,Cat Litter Clumping,32.22,3.83,7.0,4.67,4.46
+103,Pet Supplies,Chew Toy Set,32.42,4.02,9.0,5.99,4.06
+104,Pet Supplies,Dog Food Premium 5kg,34.38,3.92,8.0,6.82,4.23
+105,Pet Supplies,Dog Leash Retractable,30.25,3.93,13.0,4.35,4.23
+106,Pet Supplies,Fish Tank 10L,32.95,4.0,7.0,5.94,3.9
+107,Pet Supplies,Flea Collar,32.14,3.99,8.0,6.16,4.0
+108,Pet Supplies,Interactive Cat Toy,30.37,3.99,14.0,4.2,4.72
+109,Pet Supplies,Pet Carrier Soft,33.27,3.83,9.0,3.98,4.86
+110,Pet Supplies,Pet Shampoo Natural,32.46,3.6,13.0,4.19,4.11
+111,Sports & Outdoors,Cycling Gloves,45.05,4.17,11.0,6.52,4.23
+112,Sports & Outdoors,Dumbbell Set 20kg,51.72,3.97,6.0,5.61,4.24
+113,Sports & Outdoors,Foam Roller,51.35,3.86,10.0,5.98,4.61
+114,Sports & Outdoors,Hiking Backpack,48.65,4.03,9.0,4.77,4.06
+115,Sports & Outdoors,Jump Rope Speed,49.28,3.97,7.0,4.05,4.25
+116,Sports & Outdoors,Pull-up Bar,47.29,3.94,10.0,4.38,4.12
+117,Sports & Outdoors,Resistance Bands Set,44.44,4.0,7.0,5.2,4.12
+118,Sports & Outdoors,Tennis Racket,50.57,4.12,7.0,5.66,4.39
+119,Sports & Outdoors,Water Bottle 1L,45.02,4.01,8.0,4.5,4.04
+120,Sports & Outdoors,Yoga Mat Non-slip,47.63,3.83,7.0,4.95,3.91
+121,Toys & Games,Action Figure Set,41.3,4.03,5.0,5.81,3.91
+122,Toys & Games,Art Supply Kit,39.59,4.07,13.0,4.82,4.54
+123,Toys & Games,Board Game Strategy,37.52,3.98,10.0,6.38,4.03
+124,Toys & Games,Card Game Party,43.62,4.14,9.0,4.27,4.38
+125,Toys & Games,Educational Tablet,43.32,4.07,9.0,6.07,3.81
+126,Toys & Games,LEGO City Set,41.22,4.06,10.0,5.55,4.31
+127,Toys & Games,Outdoor Frisbee,42.44,4.1,9.0,6.73,3.97
+128,Toys & Games,Puzzle 1000pc,40.54,3.97,6.0,5.77,4.27
+129,Toys & Games,Remote Control Car,42.06,4.07,11.0,5.71,4.59
+130,Toys & Games,Stuffed Animal Bear,41.19,3.91,7.0,5.85,4.11
+131,Travel & Luggage,Compression Socks,104.24,4.16,9.0,5.11,3.62
+132,Travel & Luggage,Eye Mask Sleep,98.38,4.16,8.0,4.08,3.92
+133,Travel & Luggage,"Hardshell Luggage 24""",103.55,4.01,10.0,4.52,4.0
+134,Travel & Luggage,Money Belt,100.35,4.21,17.0,4.67,4.09
+135,Travel & Luggage,Packing Cubes 6-Set,88.31,4.03,10.0,6.57,4.53
+136,Travel & Luggage,Passport Holder RFID,89.34,4.03,8.0,3.31,3.82
+137,Travel & Luggage,Portable Scale,92.78,3.82,16.0,5.0,4.12
+138,Travel & Luggage,Toiletry Bag,101.59,4.08,8.0,6.54,3.96
+139,Travel & Luggage,Travel Adapter Universal,88.5,4.06,7.0,6.43,3.43
+140,Travel & Luggage,Travel Pillow Memory Foam,103.51,3.77,7.0,5.98,3.73
