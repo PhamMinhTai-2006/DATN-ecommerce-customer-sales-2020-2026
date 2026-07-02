@@ -1,23 +1,26 @@
-# Nội dung báo cáo giai đoạn 1
+# Nội dung báo cáo hiện tại
 
 ## 1. Giới thiệu dự án
 
 ### 1.1 Tên đề tài
 
-**Hành vi khách hàng và doanh số bán hàng trong thương mại điện tử giai đoạn 2020-2026**
+**Hành vi khách hàng và doanh số bán hàng trong thương mại điện tử**
 
 ### 1.2 Lý do chọn đề tài
 
-Trong bối cảnh thương mại điện tử phát triển mạnh, doanh nghiệp cần theo dõi doanh số bán hàng, hành vi khách hàng, hiệu quả sản phẩm và tỷ lệ hoàn trả để đưa ra quyết định kinh doanh phù hợp. Tuy nhiên, dữ liệu thường được lưu trữ ở nhiều file hoặc hệ thống khác nhau, gây khó khăn cho việc phân tích tổng thể. Vì vậy, dự án tập trung xây dựng hệ thống dữ liệu và báo cáo phân tích nhằm biến dữ liệu thô thành thông tin có giá trị phục vụ quản lý.
+Doanh nghiệp thương mại điện tử cần theo dõi doanh thu, đơn hàng, khách hàng, sản phẩm và tỷ lệ hoàn trả. Nếu dữ liệu nằm rời rạc ở nhiều file, việc tổng hợp và phân tích sẽ mất thời gian, dễ sai số và khó kiểm chứng.
+
+Dự án này xây dựng một quy trình xử lý dữ liệu từ CSV ban đầu đến bộ dữ liệu sạch. Sau đó dữ liệu được tổ chức lại theo mô hình Fact/Dimension để dùng cho SQL Server và Power BI.
 
 ### 1.3 Mục tiêu dự án
 
-- Thu thập và tổng hợp dữ liệu thương mại điện tử giai đoạn 2020-2026.
+- Thu thập và tổ chức dữ liệu thương mại điện tử từ các file CSV.
 - Kiểm tra chất lượng dữ liệu đầu vào.
-- Làm sạch và chuyển đổi dữ liệu hoàn toàn bằng Python.
-- Thiết kế lại mô hình dữ liệu theo dạng Star Schema.
-- Chuẩn bị dữ liệu sạch cho Power BI.
-- Hỗ trợ phân tích doanh thu, khách hàng, sản phẩm và hành vi mua hàng.
+- Làm sạch và chuyển đổi dữ liệu bằng Python.
+- Thiết kế lại dữ liệu theo mô hình Star Schema.
+- Lưu trữ dữ liệu đã xử lý trong SQL Server.
+- Chuẩn bị dữ liệu cho Power BI.
+- Phân tích doanh thu, khách hàng, sản phẩm và hành vi mua hàng.
 
 ## 2. Thu thập và mô tả dữ liệu
 
@@ -34,12 +37,12 @@ Dữ liệu đầu vào gồm 4 file CSV:
 
 Các tiêu chí kiểm tra gồm:
 
-- Kiểm tra thiếu dữ liệu.
-- Kiểm tra trùng khóa chính.
-- Kiểm tra đúng kiểu dữ liệu.
-- Kiểm tra công thức tính tiền.
-- Kiểm tra liên kết giữa đơn hàng và khách hàng.
-- Kiểm tra liên kết giữa đơn hàng và sản phẩm.
+- Thiếu dữ liệu.
+- Trùng khóa chính.
+- Sai kiểu dữ liệu.
+- Sai công thức tính tiền.
+- Đơn hàng không liên kết được với khách hàng.
+- Đơn hàng không liên kết được với sản phẩm.
 
 Kết quả chính:
 
@@ -53,9 +56,14 @@ Kết quả chính:
 | Đơn hàng liên kết được với sản phẩm | Đạt |
 | `customer_rating` bị thiếu | 15,749 dòng / 25,000 dòng |
 
-### Vấn đề dữ liệu quan trọng
+### Vấn đề dữ liệu cần xử lý
 
-Trường `customer_rating` bị thiếu khoảng **63%**. Đây không phải lỗi nghiêm trọng mà là đặc điểm nghiệp vụ, vì không phải khách hàng nào cũng đánh giá sau khi mua hàng. Do đó, dự án không xóa các dòng này mà tạo thêm cột `has_rating` và `rating_status` để phân tích riêng nhóm đơn hàng có đánh giá.
+Trường `customer_rating` bị thiếu khoảng **63%**. Nhóm không xóa các dòng này vì đây là trường hợp có thể gặp trong thực tế: nhiều khách hàng mua hàng nhưng không để lại đánh giá.
+
+Cách xử lý là giữ nguyên dữ liệu đơn hàng, sau đó tạo thêm:
+
+- `has_rating`: đánh dấu đơn hàng có hoặc không có đánh giá.
+- `rating_status`: phân nhóm `Rated` và `Not rated` để dùng khi phân tích.
 
 ## 4. Làm sạch và chuyển đổi dữ liệu bằng Python
 
@@ -74,7 +82,7 @@ Các bước xử lý chính:
 
 ## 5. Thiết kế lại hệ thống dữ liệu
 
-Sau khi làm sạch, dữ liệu được thiết kế lại theo mô hình Star Schema:
+Sau khi làm sạch, dữ liệu được đưa về mô hình Star Schema:
 
 ```text
 FactOrders
@@ -155,23 +163,61 @@ Chứa thông tin ngày tháng:
 
 ### 5.5 DimPayment và DimDevice
 
-Hai bảng này chuẩn hóa phương thức thanh toán và thiết bị mua hàng để dùng làm bộ lọc trong Power BI.
+Hai bảng này chuẩn hóa phương thức thanh toán và thiết bị mua hàng để dùng làm bộ lọc trong báo cáo.
 
-## 6. Kết quả giai đoạn 1
+## 6. Lưu trữ dữ liệu trong SQL Server
 
-Sau giai đoạn 1, dự án đã hoàn thành:
+Dữ liệu đã xử lý được nạp vào SQL Server với database `DATN_Ecommerce`.
 
-- Tổ chức dữ liệu gốc trong thư mục `data/raw`.
-- Xây dựng pipeline Python trong `src/build_data_model.py`.
-- Làm sạch và chuẩn hóa dữ liệu bằng Python.
-- Tạo bộ dữ liệu sạch trong `data/processed`.
-- Tạo báo cáo chất lượng dữ liệu trong `reports`.
-- Thiết kế mô hình dữ liệu Star Schema phục vụ Power BI.
+Các bảng trong database:
 
-## 7. Hướng phát triển giai đoạn tiếp theo
+- `fact_orders`
+- `dim_customers`
+- `dim_products`
+- `dim_date`
+- `dim_payment`
+- `dim_device`
 
-- Import các bảng đã xử lý vào Power BI.
-- Thiết lập relationship giữa FactOrders và các bảng Dimension.
-- Tạo các measure DAX như Total Revenue, Total Orders, Average Order Value, Return Rate, Churn Rate.
-- Xây dựng dashboard tổng quan, dashboard khách hàng, dashboard sản phẩm và dashboard hành vi mua hàng.
-- Hoàn thiện báo cáo Word và slide bảo vệ.
+Sau khi nạp dữ liệu, nhóm kiểm tra lại số dòng, khóa chính, khóa ngoại và một số KPI chính bằng SQL.
+
+## 7. Chuẩn bị dashboard Power BI
+
+Dữ liệu từ SQL Server hoặc file CSV đã xử lý được dùng để dựng dashboard Power BI.
+
+Các trang dashboard dự kiến:
+
+- Tổng quan kinh doanh.
+- Phân tích khách hàng.
+- Phân tích sản phẩm và hoàn trả.
+- Phân tích hành vi mua hàng.
+
+Các chỉ số cần có:
+
+- Total Revenue.
+- Total Orders.
+- Total Customers.
+- Average Order Value.
+- Return Rate.
+- Rating Coverage.
+- Repeat Order Rate.
+
+## 8. Kết quả đã hoàn thành
+
+Dự án hiện có các phần sau:
+
+- Dữ liệu gốc trong `data/raw`.
+- Pipeline Python trong `src/build_data_model.py`.
+- Dữ liệu đã xử lý trong `data/processed`.
+- Báo cáo kiểm tra chất lượng dữ liệu trong `reports`.
+- Tài liệu quy trình làm sạch dữ liệu.
+- Script tạo database và bảng trong SQL Server.
+- Script nạp dữ liệu đã xử lý vào SQL Server.
+- Tài liệu chuẩn bị Power BI dashboard và DAX measures.
+
+## 9. Phần tiếp tục thực hiện
+
+- Hoàn thiện file Power BI `.pbix`.
+- Chụp ảnh minh chứng dashboard và relationship trong Power BI.
+- Đưa hình ảnh kết quả vào báo cáo Word.
+- Hoàn thiện slide bảo vệ.
+- Kiểm tra lại toàn bộ repo trước khi nộp.

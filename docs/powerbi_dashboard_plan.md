@@ -2,7 +2,7 @@
 
 ## 1. Mục tiêu dashboard
 
-Dashboard Power BI dùng để trực quan hóa dữ liệu thương mại điện tử đã được làm sạch và lưu trữ theo mô hình Star Schema. Mục tiêu chính là giúp người xem trả lời các câu hỏi:
+Dashboard Power BI dùng để trình bày dữ liệu thương mại điện tử sau khi đã làm sạch và đưa về mô hình Star Schema. Khi xem dashboard, nhóm cần trả lời được các câu hỏi:
 
 1. Doanh thu và số lượng đơn hàng thay đổi như thế nào theo thời gian?
 2. Nhóm khách hàng nào tạo ra nhiều doanh thu nhất?
@@ -68,7 +68,7 @@ Khuyến nghị:
 - Các bảng dimension đặt xung quanh.
 - Đánh dấu `dim_date` là Date table nếu dùng cột ngày `date`.
 
-## 4. Measures DAX đề xuất
+## 4. Measures DAX cần tạo
 
 Tạo bảng riêng tên `Measures` trong Power BI rồi thêm các measure sau.
 
@@ -175,7 +175,7 @@ DIVIDE(CurrentRevenue - PreviousRevenue, PreviousRevenue)
 
 Cho người xem biết nhanh tình hình tổng thể của hệ thống bán hàng TMĐT.
 
-### Visual đề xuất
+### Visual dự kiến
 
 | Khu vực | Visual | Trường dữ liệu |
 |---|---|---|
@@ -187,7 +187,7 @@ Cho người xem biết nhanh tình hình tổng thể của hệ thống bán h
 
 ### Thông điệp phân tích
 
-- Dự án ghi nhận **25,000 đơn hàng** trong giai đoạn **2020-01-01 đến 2026-03-30**.
+- Dữ liệu hiện có **25,000 đơn hàng**, từ **2020-01-01 đến 2026-03-30**.
 - Tổng doanh thu đạt **3,136,404.66 USD**.
 - Giá trị đơn hàng trung bình khoảng **125.46 USD**.
 - Tỷ lệ hoàn trả ở mức **8.08%**.
@@ -198,7 +198,7 @@ Cho người xem biết nhanh tình hình tổng thể của hệ thống bán h
 
 Phân tích nhóm khách hàng theo quốc gia, độ tuổi, giới tính, hạng thành viên và trạng thái churn.
 
-### Visual đề xuất
+### Visual dự kiến
 
 | Visual | Trường dữ liệu |
 |---|---|
@@ -210,7 +210,7 @@ Phân tích nhóm khách hàng theo quốc gia, độ tuổi, giới tính, hạ
 
 ### Thông điệp phân tích
 
-Dashboard này giúp xác định nhóm khách hàng có giá trị cao, nhóm có nguy cơ rời bỏ và các phân khúc nên ưu tiên chăm sóc.
+Trang này dùng để xem nhóm khách hàng tạo doanh thu tốt, nhóm có nguy cơ rời bỏ và các phân khúc cần theo dõi thêm.
 
 ## 7. Dashboard page 3: Sản phẩm và hoàn trả
 
@@ -218,7 +218,7 @@ Dashboard này giúp xác định nhóm khách hàng có giá trị cao, nhóm c
 
 Theo dõi hiệu quả danh mục/sản phẩm và phát hiện nhóm có tỷ lệ hoàn trả cao.
 
-### Visual đề xuất
+### Visual dự kiến
 
 | Visual | Trường dữ liệu |
 |---|---|
@@ -230,7 +230,7 @@ Theo dõi hiệu quả danh mục/sản phẩm và phát hiện nhóm có tỷ l
 
 ### Thông điệp phân tích
 
-Trang này giúp doanh nghiệp biết sản phẩm nào tạo doanh thu tốt, sản phẩm nào cần kiểm tra do tỷ lệ hoàn trả cao hoặc điểm đánh giá thấp.
+Trang này dùng để xem sản phẩm nào bán tốt, sản phẩm nào cần kiểm tra thêm vì tỷ lệ hoàn trả cao hoặc điểm đánh giá thấp.
 
 ## 8. Dashboard page 4: Hành vi mua hàng
 
@@ -238,7 +238,7 @@ Trang này giúp doanh nghiệp biết sản phẩm nào tạo doanh thu tốt, 
 
 Phân tích cách khách hàng mua hàng theo thiết bị, thanh toán, thời lượng phiên và số trang đã xem trước khi mua.
 
-### Visual đề xuất
+### Visual dự kiến
 
 | Visual | Trường dữ liệu |
 |---|---|
@@ -250,7 +250,7 @@ Phân tích cách khách hàng mua hàng theo thiết bị, thanh toán, thời 
 
 ### Thông điệp phân tích
 
-Trang này giải thích hành vi mua hàng và hỗ trợ tối ưu trải nghiệm người dùng trên từng thiết bị/phương thức thanh toán.
+Trang này dùng để xem khách hàng thường mua bằng thiết bị nào, thanh toán bằng cách nào và hành vi trước khi mua ra sao.
 
 ## 9. Bookmark và điều hướng
 
