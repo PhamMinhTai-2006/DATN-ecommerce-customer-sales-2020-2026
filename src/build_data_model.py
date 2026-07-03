@@ -18,8 +18,10 @@ Pipeline purpose:
 from __future__ import annotations
 
 from pathlib import Path
+
 import pandas as pd
 import numpy as np
+from pandas.api.types import is_object_dtype, is_string_dtype
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
@@ -40,7 +42,11 @@ def read_raw() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
 
 def standardize_text(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
-    text_cols = df.select_dtypes(include=["object"]).columns
+    text_cols = [
+        col
+        for col in df.columns
+        if is_object_dtype(df[col]) or is_string_dtype(df[col])
+    ]
     for col in text_cols:
         df[col] = df[col].astype("string").str.strip()
         df[col] = df[col].replace({"": pd.NA, "nan": pd.NA, "None": pd.NA})
