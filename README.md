@@ -1,18 +1,18 @@
-# DATN - Phân tích hành vi khách hàng và doanh số bán hàng TMĐT 2020-2026
+# DATN - Phân tích hành vi khách hàng và doanh số bán hàng TMĐT
 
 ## Tên đề tài
 
-**Hành vi khách hàng và doanh số bán hàng trong thương mại điện tử giai đoạn 2020-2026**
+**Hành vi khách hàng và doanh số bán hàng trong thương mại điện tử**
 
-Định hướng triển khai: **Data Engineering + Business Intelligence**. Dự án tập trung vào thu thập dữ liệu, kiểm tra chất lượng, làm sạch bằng Python, thiết kế lại mô hình dữ liệu dạng Star Schema và chuẩn bị dữ liệu phục vụ báo cáo Power BI.
+Dự án được làm theo hướng Data Engineering + Business Intelligence. Phần hiện tại tập trung vào việc gom dữ liệu, kiểm tra lỗi, làm sạch bằng Python, đưa dữ liệu về mô hình Fact/Dimension và chuẩn bị dữ liệu để làm báo cáo Power BI.
 
 ## Mục tiêu
 
-- Thu thập và tổ chức dữ liệu thương mại điện tử từ nhiều file CSV.
-- Làm sạch và chuyển đổi dữ liệu hoàn toàn bằng Python.
-- Kiểm tra chất lượng dữ liệu và các quy tắc nghiệp vụ.
-- Thiết kế lại hệ thống dữ liệu theo mô hình Fact/Dimension.
-- Chuẩn bị dữ liệu cho Power BI để phân tích doanh thu, đơn hàng, sản phẩm và hành vi khách hàng.
+- Tổ chức dữ liệu thương mại điện tử từ các file CSV ban đầu.
+- Làm sạch và chuyển đổi dữ liệu bằng Python để có thể chạy lại khi cần.
+- Kiểm tra các lỗi thường gặp như thiếu dữ liệu, sai kiểu dữ liệu, trùng khóa và sai công thức tiền.
+- Thiết kế bộ dữ liệu theo mô hình Fact/Dimension.
+- Chuẩn bị dữ liệu cho Power BI để phân tích doanh thu, đơn hàng, sản phẩm và khách hàng.
 
 ## Cấu trúc thư mục
 
@@ -20,11 +20,12 @@
 DATN-ecommerce-customer-sales-2020-2026/
 ├── data/
 │   ├── raw/                 # Dữ liệu gốc
-│   └── processed/           # Dữ liệu sau làm sạch và mô hình hóa
+│   └── processed/           # Dữ liệu sau xử lý
 ├── docs/                    # Tài liệu dự án
-├── reports/                 # Báo cáo chất lượng dữ liệu/KPI
-├── src/                     # Source code Python pipeline
-├── powerbi/                 # File Power BI sẽ đặt tại đây
+├── reports/                 # Báo cáo kiểm tra dữ liệu và KPI
+├── src/                     # Code Python xử lý dữ liệu
+├── sql/                     # Script SQL Server
+├── powerbi/                 # Tài liệu và file Power BI
 └── README.md
 ```
 
@@ -32,10 +33,10 @@ DATN-ecommerce-customer-sales-2020-2026/
 
 | File | Vai trò |
 |---|---|
-| `orders.csv` | Dữ liệu chi tiết đơn hàng |
-| `customers.csv` | Dữ liệu khách hàng |
-| `product_summary.csv` | Dữ liệu tổng hợp sản phẩm |
-| `monthly_revenue.csv` | Dữ liệu tổng hợp doanh thu theo tháng |
+| `orders.csv` | Chi tiết đơn hàng |
+| `customers.csv` | Thông tin khách hàng |
+| `product_summary.csv` | Thông tin tổng hợp sản phẩm |
+| `monthly_revenue.csv` | Doanh thu theo tháng, dùng để đối chiếu xu hướng |
 
 ## Pipeline xử lý dữ liệu
 
@@ -45,24 +46,24 @@ Chạy pipeline:
 uv run --with pandas --with numpy python src/build_data_model.py
 ```
 
-Pipeline thực hiện:
+Pipeline hiện xử lý các việc sau:
 
-1. Đọc dữ liệu từ `data/raw`.
-2. Chuẩn hóa text, ngày tháng, kiểu số, kiểu boolean.
+1. Đọc dữ liệu trong thư mục `data/raw`.
+2. Chuẩn hóa text, ngày tháng, kiểu số và kiểu boolean.
 3. Kiểm tra công thức tiền:
    - `subtotal = unit_price * quantity`
    - `total = subtotal - discount + shipping + tax`
-4. Xử lý missing value ở `customer_rating` bằng cách tạo cột:
+4. Giữ lại các dòng chưa có `customer_rating`, đồng thời tạo thêm cột:
    - `has_rating`
    - `rating_status`
-5. Tạo các bảng mô hình dữ liệu:
+5. Tạo các bảng dữ liệu đã xử lý:
    - `fact_orders.csv`
    - `dim_customers.csv`
    - `dim_products.csv`
    - `dim_date.csv`
    - `dim_payment.csv`
    - `dim_device.csv`
-6. Xuất báo cáo chất lượng dữ liệu trong thư mục `reports`.
+6. Xuất các file kiểm tra chất lượng dữ liệu trong thư mục `reports`.
 
 ## Mô hình dữ liệu
 
@@ -75,6 +76,8 @@ FactOrders
  └── DimDevice
 ```
 
+Bảng `fact_orders` lưu dữ liệu giao dịch. Các bảng `dim_*` lưu thông tin khách hàng, sản phẩm, ngày tháng, phương thức thanh toán và thiết bị mua hàng.
+
 ## Kết quả kiểm tra nhanh
 
 - Tổng đơn hàng: **25,000**
@@ -84,18 +87,38 @@ FactOrders
 - Đơn hoàn trả: **2,020**
 - Tỷ lệ hoàn trả: **8.08%**
 - `customer_rating` bị thiếu: **15,749 dòng**, tương đương **63.00%**
-- Khoảng thời gian đơn hàng: **2020-01-01 đến 2026-03-30**
+- Khoảng thời gian đơn hàng trong dữ liệu: **2020-01-01 đến 2026-03-30**
 
-## Ghi chú cho giai đoạn 1
+## SQL Server
 
-Giai đoạn 1 tập trung vào phần nền tảng dữ liệu:
+Dữ liệu đã xử lý có thể nạp vào SQL Server để lưu trữ và kiểm tra bằng truy vấn SQL.
 
-- Giới thiệu đề tài và mục tiêu.
-- Mô tả dữ liệu đầu vào.
-- Thu thập và tổ chức dữ liệu.
-- Làm sạch/chuyển đổi dữ liệu bằng Python.
-- Kiểm tra chất lượng dữ liệu.
-- Thiết kế mô hình dữ liệu dạng Star Schema.
-- Chuẩn bị dữ liệu cho Power BI.
+Thông tin môi trường đang dùng:
 
-Dashboard Power BI ở giai đoạn 1 chỉ cần ở mức demo sơ bộ để chứng minh mô hình dữ liệu đã dùng được.
+```text
+Server: MINH\MINHTAI_SQL_DEV
+Database: DATN_Ecommerce
+```
+
+Các script nằm trong thư mục:
+
+```text
+sql/sqlserver/
+```
+
+## Power BI
+
+Phần Power BI dùng bộ dữ liệu đã xử lý để dựng dashboard. Có thể kết nối trực tiếp SQL Server hoặc import các file CSV trong `data/processed`.
+
+Tài liệu liên quan:
+
+- `docs/powerbi_dashboard_plan.md`
+- `powerbi/dax_measures.md`
+- `powerbi/README.md`
+
+Dashboard dự kiến gồm các trang chính:
+
+- Tổng quan kinh doanh
+- Phân tích khách hàng
+- Phân tích sản phẩm
+- Hành vi mua hàng và hoàn trả
